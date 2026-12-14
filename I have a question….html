@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>I have a question…</title>
+<meta name="claude:search" content="An interactive marriage proposal page. The visitor taps a ring box to open it, reads the question and answers with a Yes button, while the No button keeps running away. Deep plum and gold with floating hearts.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#3a0f2e;--deep:#24081d;--text:#fff3ea;--gold:#f0c46c;--rose:#ff6f91;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(circle at 50% 40%,var(--bg),var(--deep) 75%);background-color:var(--deep);color:var(--text);font-family:Fraunces,Georgia,serif;text-align:center;overflow:hidden}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:20px}
+h1{font-size:clamp(2rem,9vw,4rem);font-style:italic;font-weight:500;margin:0;line-height:1.15}
+p{font-size:1.15rem;line-height:1.6;margin:0;max-width:30ch}
+[hidden]{display:none!important}
+button{font:inherit;font-size:1.15rem;border-radius:99px;padding:12px 34px;cursor:pointer;border:2px solid var(--gold);background:transparent;color:var(--text)}
+button:focus-visible{outline:3px solid var(--rose);outline-offset:4px}
+#yes{background:var(--gold);color:var(--deep);transition:transform .2s}
+.row{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap}
+#box{border:0;padding:0;border-radius:12px;width:170px;height:170px;position:relative;margin-top:30px}
+.base,.lid{position:absolute;left:10px;right:10px;background:#8e1f48;border:2px solid var(--gold);border-radius:12px}
+.base{bottom:0;height:75px;z-index:2}
+.lid{bottom:70px;height:40px;transform-origin:top left;transition:transform .7s;z-index:3}
+.ring{position:absolute;left:55px;bottom:25px;width:60px;height:60px;border:9px solid var(--gold);border-radius:50%;transition:transform .7s .2s;z-index:1}
+.ring::after{content:"";position:absolute;width:22px;height:22px;background:#e8fbff;left:10px;top:-23px;transform:rotate(45deg);box-shadow:0 0 18px #bdf}
+.open .lid{transform:translateY(-55px) rotate(-18deg)}
+.open .ring{transform:translateY(-55px)}
+.heart{position:fixed;bottom:-40px;color:var(--rose);pointer-events:none;animation:up linear forwards}
+@keyframes up{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.heart{display:none}.lid,.ring{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <section id="s1">
+    <h1>Ohh my</h1>
+    <h1 id="hi"></h1>
+    <p style="margin:14px auto 0">I have a little something for you. Open the box.</p>
+    <button id="box" aria-label="Open the ring box"><span class="ring"></span><span class="lid"></span><span class="base"></span></button>
+  </section>
+  <section id="s2" hidden>
+    <h1>Will you marry me?</h1>
+    <p id="msg" style="margin:18px auto 28px"></p>
+    <div class="row"><button id="yes">Yes</button><button id="no">No</button></div>
+  </section>
+  <section id="s3" hidden>
+    <h1>My world is complete now ❤</h1>
+    <p id="end" style="margin:18px auto"></p>
+  </section>
+</main>
+<script>
+// ===== Change these =====
+const HIS_NAME = "Kaachu";
+const MY_NAME = "Forever yours";
+const MESSAGE = "Every moment with you is precious to me. Will you stay by my side for the rest of our lives?";
+// ===================================
+const $ = id => document.getElementById(id);
+$("hi").textContent = HIS_NAME + ",";
+$("msg").textContent = MESSAGE;
+$("end").textContent = "I love you, " + HIS_NAME + ". — " + MY_NAME;
+
+$("box").onclick = () => {
+  $("box").classList.add("open");
+  setTimeout(() => { $("s1").hidden = true; $("s2").hidden = false; }, 1600);
+};
+
+const lines = ["Are you sure?", "Think again", "You can’t catch me", "Yes is better"];
+let n = 0;
+function dodge(e){
+  e.preventDefault();
+  const b = $("no");
+  b.textContent = lines[n++ % lines.length];
+  b.style.position = "fixed";
+  b.style.left = 16 + Math.random() * Math.max(0, innerWidth - b.offsetWidth - 32) + "px";
+  b.style.top = 60 + Math.random() * Math.max(0, innerHeight - b.offsetHeight - 120) + "px";
+  $("yes").style.transform = "scale(" + Math.min(1 + n * .08, 1.5) + ")";
+}
+$("no").addEventListener("pointerenter", dodge);
+$("no").addEventListener("pointerdown", dodge);
+$("no").addEventListener("click", dodge);
+
+$("yes").onclick = () => {
+  $("s2").hidden = true; $("s3").hidden = false;
+  for (let i = 0; i < 60; i++) {
+    const h = document.createElement("span");
+    h.className = "heart"; h.textContent = "❤";
+    h.style.left = Math.random() * 95 + "vw";
+    h.style.fontSize = 14 + Math.random() * 28 + "px";
+    h.style.animationDuration = 3 + Math.random() * 4 + "s";
+    h.style.animationDelay = Math.random() * 2 + "s";
+    document.body.appendChild(h);
+    h.onanimationend = () => h.remove();
+  }
+};
+</script>
+</body>
+</html>
